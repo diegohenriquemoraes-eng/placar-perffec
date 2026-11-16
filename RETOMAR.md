@@ -17,4 +17,4 @@ Metas e regra de quem vendeu vêm de `Perffec/Claude/WeSales/gerar_meta_consulto
   este placar de vendas foi pedido explicitamente pelo Diego. São coisas separadas.
 
 ## O que falta
-- Se ele quiser, atualizar sozinho (agendador diário ou função na Vercel com o token do WeSales).
+- Nada. Atualização só quando o Diego pedir (decidido em 16/11/2026): rodar `python atualizar.py`.

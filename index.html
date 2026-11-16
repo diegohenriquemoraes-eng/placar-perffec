@@ -15,7 +15,7 @@
     --page: #0e0f12; --card: #17191e; --borda: #2a2d34;
     --txt: #f0efec; --txt2: #c3c2b7; --muted: #8d8f96;
     --ouro: #e0b04d; --falta: #33363d;
-    --s-paulo: #3987e5; --s-thaynara: #d95926; --s-ana: #199e70; --s-diego: #c98500;
+    --s-paulo: #3987e5; --s-thaynara: #d95926; --s-ana: #199e70;
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
@@ -23,138 +23,124 @@
       --page: #f4f3ef; --card: #fcfcfb; --borda: rgba(11,11,11,.10);
       --txt: #0b0b0b; --txt2: #52514e; --muted: #77756f;
       --ouro: #9a6b00; --falta: #e1e0d9;
-      --s-paulo: #2a78d6; --s-thaynara: #eb6834; --s-ana: #1baf7a; --s-diego: #eda100;
+      --s-paulo: #2a78d6; --s-thaynara: #eb6834; --s-ana: #1baf7a;
     }
   }
   * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
   body {
     background: var(--page); color: var(--txt);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    padding: calc(20px + env(safe-area-inset-top)) 16px 32px;
-    -webkit-text-size-adjust: 100%;
+    padding: 3vh 3vw; display: flex; flex-direction: column;
   }
-  main { max-width: 560px; margin: 0 auto; }
-  .eyebrow { color: var(--ouro); font-weight: 800; letter-spacing: 3px; font-size: 13px; }
-  h1 { font-size: 30px; font-weight: 900; margin-top: 6px; line-height: 1.1; }
-  .card { background: var(--card); border: 1px solid var(--borda); border-radius: 18px; padding: 20px; margin-top: 18px; }
-  .rosca { position: relative; width: 100%; max-width: 340px; margin: 4px auto 0; aspect-ratio: 1; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .eyebrow { color: var(--ouro); font-weight: 800; letter-spacing: 4px; font-size: clamp(12px, 1.1vw, 16px); }
+  h1 { font-size: clamp(26px, 3.2vw, 48px); font-weight: 900; margin-top: 4px; line-height: 1.05; }
+  .falta { font-size: clamp(15px, 1.5vw, 22px); color: var(--txt2); text-align: right; }
+  .falta b { color: var(--txt); }
+  .linha { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 1.6vw; margin-top: 3vh; min-height: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--borda); border-radius: 20px;
+    padding: 3vh 1.4vw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .card.time { border: 2px solid var(--ouro); }
+  .card.bateu { border: 2px solid var(--ouro); }
+  .rotulo { font-size: clamp(12px, 1vw, 15px); font-weight: 800; letter-spacing: 3px; color: var(--muted); }
+  .pos { font-size: clamp(14px, 1.3vw, 20px); font-weight: 900; color: var(--ouro); letter-spacing: 1px; }
+  .rosca { position: relative; width: min(100%, 44vh); aspect-ratio: 1; margin: 2.2vh 0; }
+  .time .rosca { width: min(100%, 50vh); }
   .rosca svg { width: 100%; height: 100%; display: block; }
-  .centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
-  .centro .pc { font-size: 52px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-  .centro .v { font-size: 18px; font-weight: 800; margin-top: 6px; }
-  .centro .de { font-size: 14px; color: var(--muted); }
-  .falta-emp { text-align: center; margin-top: 14px; font-size: 16px; color: var(--txt2); }
-  .falta-emp b { color: var(--txt); }
-  .leg { display: grid; grid-template-columns: 1fr; gap: 8px; max-width: 320px; margin-left: auto; margin-right: auto; margin-top: 16px; font-size: 15px; }
-  .leg div { display: flex; align-items: center; gap: 8px; color: var(--txt2); }
-  .leg i { width: 12px; height: 12px; border-radius: 3px; flex: none; }
-  .leg b { color: var(--txt); margin-left: auto; font-variant-numeric: tabular-nums; }
-  h2 { font-size: 15px; letter-spacing: 2px; color: var(--muted); font-weight: 800; margin-top: 28px; }
-  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-  .pessoa { background: var(--card); border: 1px solid var(--borda); border-radius: 16px; padding: 16px 14px; text-align: center; }
-  .pessoa.bateu { border: 2px solid var(--ouro); }
-  .pessoa .mini { position: relative; width: 120px; height: 120px; margin: 0 auto; }
-  .pessoa .mini svg { width: 100%; height: 100%; }
-  .pessoa .mini span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .pessoa .nome { font-size: 19px; font-weight: 800; margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 7px; }
-  .pessoa .nome i { width: 10px; height: 10px; border-radius: 3px; }
-  .pessoa .val { font-size: 16px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .pessoa .de { font-size: 13px; color: var(--muted); }
-  .pessoa .sit { font-size: 14px; color: var(--txt2); margin-top: 8px; }
-  .pessoa.bateu .sit { color: var(--ouro); font-weight: 800; }
-  .rodape { text-align: center; color: var(--muted); font-size: 13px; margin-top: 22px; }
-  .dica { position: fixed; pointer-events: none; background: #000d; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 14px; display: none; z-index: 9; }
-  @media (max-width: 360px) { .pessoa .mini { width: 100px; height: 100px; } }
+  .rosca .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .rosca .pc { font-size: clamp(26px, 3.4vw, 56px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  .rosca .pc-sub { font-size: clamp(12px, 1vw, 16px); color: var(--muted); margin-top: 4px; }
+  .nome { font-size: clamp(20px, 2vw, 32px); font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .nome i { width: 14px; height: 14px; border-radius: 4px; }
+  .val { font-size: clamp(16px, 1.6vw, 26px); font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .de { font-size: clamp(13px, 1.1vw, 17px); color: var(--muted); margin-top: 2px; }
+  .sit { font-size: clamp(14px, 1.25vw, 19px); color: var(--txt2); margin-top: 1.6vh; font-weight: 600; }
+  .bateu .sit { color: var(--ouro); font-weight: 900; }
+  .leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: clamp(12px, 1vw, 15px); color: var(--txt2); }
+  .leg span { display: inline-flex; align-items: center; gap: 6px; }
+  .leg i { width: 10px; height: 10px; border-radius: 3px; }
+  .rodape { color: var(--muted); font-size: clamp(11px, .9vw, 14px); margin-top: 2vh; text-align: right; }
+  @media (max-width: 760px) {
+    html, body { height: auto; }
+    body { padding: 20px 16px; }
+    .falta { text-align: left; }
+    .linha { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card.time { grid-column: 1 / -1; }
+    .rosca, .time .rosca { width: min(100%, 240px); }
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="eyebrow">PERFFEC · CORRIDA DA META</div>
-  <h1 id="titulo">Meta do mês</h1>
-
-  <section class="card">
-    <div class="rosca"><svg id="rosca" viewBox="0 0 200 200" role="img"></svg>
-      <div class="centro"><div class="pc" id="pc"></div><div class="v" id="v"></div><div class="de" id="de"></div></div>
-    </div>
-    <p class="falta-emp" id="falta"></p>
-    <div class="leg" id="leg"></div>
-  </section>
-
-  <h2>CADA UM NA SUA META</h2>
-  <div class="grade" id="grade"></div>
-  <p class="rodape" id="rodape"></p>
-</main>
-<div class="dica" id="dica"></div>
+<header>
+  <div><div class="eyebrow">PERFFEC · CORRIDA DA META</div><h1 id="titulo">Meta do mês</h1></div>
+  <div class="falta" id="falta"></div>
+</header>
+<div class="linha" id="linha"></div>
+<p class="rodape" id="rodape"></p>
 <script>
-const COR = { Paulo: 'var(--s-paulo)', Thaynara: 'var(--s-thaynara)', Ana: 'var(--s-ana)', Diego: 'var(--s-diego)' };
+const COR = { Paulo: 'var(--s-paulo)', Thaynara: 'var(--s-thaynara)', Ana: 'var(--s-ana)' };
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const k = (v) => !v ? 'R$ 0' : 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil';
 const NS = 'http://www.w3.org/2000/svg';
 
-// Arco de rosca de a0 a a1 (fração 0–1, começando no topo), com respiro de 2px entre fatias.
-function fatia(svg, a0, a1, cor, r, esp, dica) {
+// Arco de rosca de a0 a a1 (fração 0–1, a partir do topo), com respiro entre fatias.
+function fatia(svg, a0, a1, cor, r, esp) {
   if (a1 - a0 <= 0) return;
-  const cheio = a1 - a0 >= 0.9999;
-  const p = document.createElementNS(NS, cheio ? 'circle' : 'path');
-  if (cheio) { p.setAttribute('cx', 100); p.setAttribute('cy', 100); p.setAttribute('r', r); }
-  else {
-    const gap = 1 / (2 * Math.PI * r);  // ~1px de cada lado
-    const ang = (f) => (f * 2 * Math.PI) - Math.PI / 2;
-    const s = ang(a0 + gap), e = ang(a1 - gap);
-    const big = (a1 - a0) > 0.5 ? 1 : 0;
+  let p;
+  if (a1 - a0 >= 0.9999) {
+    p = document.createElementNS(NS, 'circle');
+    p.setAttribute('cx', 100); p.setAttribute('cy', 100); p.setAttribute('r', r);
+  } else {
+    const gap = 1 / (2 * Math.PI * r);
+    const ang = (f) => f * 2 * Math.PI - Math.PI / 2;
+    const s = ang(a0 + gap), e = ang(a1 - gap), big = a1 - a0 > 0.5 ? 1 : 0;
+    p = document.createElementNS(NS, 'path');
     p.setAttribute('d', `M ${100 + r * Math.cos(s)} ${100 + r * Math.sin(s)} A ${r} ${r} 0 ${big} 1 ${100 + r * Math.cos(e)} ${100 + r * Math.sin(e)}`);
   }
   p.setAttribute('fill', 'none'); p.setAttribute('stroke', cor); p.setAttribute('stroke-width', esp);
-  if (dica) {
-    p.style.cursor = 'pointer';
-    const el = document.getElementById('dica');
-    const mostra = (ev) => { const t = ev.touches ? ev.touches[0] : ev; el.textContent = dica; el.style.display = 'block'; el.style.left = (t.clientX + 12) + 'px'; el.style.top = (t.clientY - 34) + 'px'; };
-    p.addEventListener('mousemove', mostra); p.addEventListener('touchstart', mostra, { passive: true });
-    p.addEventListener('mouseleave', () => el.style.display = 'none');
-  }
   svg.appendChild(p);
 }
 
 fetch('dados.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   const [ano, m] = d.mes.split('-').map(Number);
+  const pessoas = d.pessoas.filter((p) => COR[p.nome]);
   document.getElementById('titulo').textContent = `${MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1)} está em jogo 🔥`;
-  const meta = d.pessoas.reduce((a, p) => a + p.meta, 0);
-  const tot = d.pessoas.reduce((a, p) => a + p.vendido, 0);
-
-  // Rosca da empresa: fatias de quem vendeu (ordem fixa por pessoa) + cinza do que falta.
-  const svg = document.getElementById('rosca');
-  let a = 0;
-  for (const p of d.pessoas) {
-    const f = Math.min(p.vendido / meta, 1 - a);
-    fatia(svg, a, a + f, COR[p.nome], 78, 30, `${p.nome}: ${k(p.vendido)}`); a += f;
-  }
-  fatia(svg, a, 1, 'var(--falta)', 78, 30, `Falta: ${k(Math.max(meta - tot, 0))}`);
-  document.getElementById('pc').textContent = Math.round(tot / meta * 100) + '%';
-  document.getElementById('v').textContent = k(tot);
-  document.getElementById('de').textContent = 'de ' + k(meta);
+  const meta = pessoas.reduce((a, p) => a + p.meta, 0);
+  const tot = pessoas.reduce((a, p) => a + p.vendido, 0);
   const dias = new Date(ano, m, 0).getDate() - d.dia;
   document.getElementById('falta').innerHTML = tot >= meta
-    ? '<b>🏆 Meta da empresa batida!</b>'
+    ? '<b>🏆 Meta do time batida!</b>'
     : `Faltam <b>${k(meta - tot)}</b> em <b>${dias} dia${dias === 1 ? '' : 's'}</b>`;
-  document.getElementById('leg').innerHTML = d.pessoas.map((p) =>
-    `<div><i style="background:${COR[p.nome]}"></i>${p.nome}<b>${k(p.vendido)}</b></div>`).join('') +
-    `<div><i style="background:var(--falta)"></i>Falta<b>${k(Math.max(meta - tot, 0))}</b></div>`;
 
-  // Uma pizza por pessoa, na ordem de quem está mais perto da própria meta.
-  const ord = [...d.pessoas].sort((x, y) => y.vendido / y.meta - x.vendido / x.meta);
-  document.getElementById('grade').innerHTML = ord.map((p, i) => {
-    const pct = p.vendido / p.meta, bateu = p.vendido >= p.meta;
-    return `<div class="pessoa ${bateu ? 'bateu' : ''}">
-      <div class="mini"><svg viewBox="0 0 200 200" data-n="${i}"></svg><span>${Math.round(pct * 100)}%</span></div>
-      <div class="nome"><i style="background:${COR[p.nome]}"></i>${p.nome}</div>
-      <div class="val">${k(p.vendido)}</div><div class="de">de ${k(p.meta)}</div>
-      <div class="sit">${bateu ? '🏆 Bateu! +' + k(p.vendido - p.meta) : 'faltam ' + k(p.meta - p.vendido)}</div></div>`;
-  }).join('');
-  ord.forEach((p, i) => {
-    const s = document.querySelector(`svg[data-n="${i}"]`), f = Math.min(p.vendido / p.meta, 1);
-    fatia(s, 0, f, COR[p.nome], 76, 34, `${p.nome}: ${k(p.vendido)}`);
-    fatia(s, f, 1, 'var(--falta)', 76, 34, `Falta: ${k(Math.max(p.meta - p.vendido, 0))}`);
-  });
+  const ord = [...pessoas].sort((x, y) => y.vendido / y.meta - x.vendido / x.meta);
+  const POS = ['1º LUGAR', '2º LUGAR', '3º LUGAR'];
+  document.getElementById('linha').innerHTML =
+    `<div class="card time"><div class="rotulo">META DO TIME</div>
+      <div class="rosca"><svg id="r-time" viewBox="0 0 200 200"></svg>
+        <div class="c"><div class="pc">${Math.round(tot / meta * 100)}%</div><div class="pc-sub">${k(tot)} de ${k(meta)}</div></div></div>
+      <div class="leg">${pessoas.map((p) => `<span><i style="background:${COR[p.nome]}"></i>${p.nome}</span>`).join('')}<span><i style="background:var(--falta)"></i>Falta</span></div></div>` +
+    ord.map((p, i) => {
+      const bateu = p.vendido >= p.meta;
+      return `<div class="card ${bateu ? 'bateu' : ''}"><div class="pos">${p.vendido ? POS[i] : '&nbsp;'}</div>
+        <div class="rosca"><svg id="r-${p.nome}" viewBox="0 0 200 200"></svg>
+          <div class="c"><div class="pc">${Math.round(p.vendido / p.meta * 100)}%</div></div></div>
+        <div class="nome"><i style="background:${COR[p.nome]}"></i>${p.nome}</div>
+        <div class="val">${k(p.vendido)}</div><div class="de">de ${k(p.meta)}</div>
+        <div class="sit">${bateu ? '🏆 Bateu! +' + k(p.vendido - p.meta) : 'faltam ' + k(p.meta - p.vendido)}</div></div>`;
+    }).join('');
+
+  // Time: uma fatia por vendedor (ordem fixa) + cinza do que falta.
+  const st = document.getElementById('r-time');
+  let a = 0;
+  for (const p of pessoas) { const f = Math.min(p.vendido / meta, 1 - a); fatia(st, a, a + f, COR[p.nome], 80, 28); a += f; }
+  fatia(st, a, 1, 'var(--falta)', 80, 28);
+  for (const p of pessoas) {
+    const s = document.getElementById('r-' + p.nome), f = Math.min(p.vendido / p.meta, 1);
+    fatia(s, 0, f, COR[p.nome], 80, 28); fatia(s, f, 1, 'var(--falta)', 80, 28);
+  }
   document.getElementById('rodape').textContent = `Vendas ganhas no WeSales até ${String(d.dia).padStart(2, '0')}/${String(m).padStart(2, '0')} · atualizado ${d.atualizado}`;
 });
 </script>

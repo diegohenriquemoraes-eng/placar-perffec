@@ -17,7 +17,9 @@ ano, m = map(int, mes.split("-"))
 dia = hoje.day if (hoje.year, hoje.month) == (ano, m) else calendar.monthrange(ano, m)[1]
 
 vendas, metas = g.coletar(mes), g.metas_do_mes(mes)
-ORDEM = ["Paulo Fernando", "Thaynara Vitoriano", "Ana Souza", "Diego Moraes"]  # cor fixa por pessoa
+# So os vendedores: o Diego fica fora do placar sempre (pedido dele, 16/11/2026), e a meta
+# do placar e a soma das metas dos vendedores.
+ORDEM = ["Paulo Fernando", "Thaynara Vitoriano", "Ana Souza"]  # cor fixa por pessoa
 dados = {
     "mes": mes, "dia": dia, "atualizado": datetime.now().strftime("%d/%m %H:%M"),
     "pessoas": [{"nome": n.split()[0], "meta": metas[n],

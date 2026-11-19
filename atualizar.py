@@ -19,7 +19,7 @@ dia = hoje.day if (hoje.year, hoje.month) == (ano, m) else calendar.monthrange(a
 vendas, metas = g.coletar(mes), g.metas_do_mes(mes)
 # So os vendedores: o Diego fica fora do placar sempre (pedido dele, 16/11/2026), e a meta
 # do placar e a soma das metas dos vendedores.
-ORDEM = ["Paulo Fernando", "Thaynara Vitoriano", "Ana Souza"]  # cor fixa por pessoa
+ORDEM = ["Paulo Fernando", "Ana Souza"]  # Thaynara saiu em 19/11/2026  # cor fixa por pessoa
 dados = {
     "mes": mes, "dia": dia, "atualizado": datetime.now().strftime("%d/%m %H:%M"),
     "pessoas": [{"nome": n.split()[0], "meta": metas[n],

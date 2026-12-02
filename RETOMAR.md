@@ -13,7 +13,8 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
   id 31710, 19 97122-7795), que é membro do grupo. Se esse número sair do grupo ou a conexão cair, o envio falha.
 - **Segunda:** começa às 7h40 de Brasília e espera até as 8h. Mês = mês de ontem (segunda dia 1 = fechamento do anterior).
 - **Venda nova (vigia):** a cada 15 min, das 7h às 20h45. Compara o vendido de cada vendedor com `estado.json`;
-  se subiu, posta a imagem com "💰 Venda nova no placar: Paulo (+R$ X mil)!". Venda de madrugada sai às 7h.
+  se subiu, posta a imagem. Venda de madrugada sai às 7h.
+- **Só a imagem, sem texto** (pedido do Diego, 02/12/2026): nem na segunda nem na venda nova vai legenda.
   Sem venda nova, só grava `dados.json`/`estado.json`. Venda do Diego não entra (ele está fora do placar).
 - A **página** no ar lê `dados.json` direto do GitHub, então se atualiza sozinha com a vigia (cache de até 5 min).
 - Teste: Actions › "Placar no grupo" › Run workflow (modo segunda/venda; "para" com número = teste, vazio = grupo).

@@ -3,7 +3,6 @@ Envia pelo numero da pre-venda (ChatStart, conexao perffecprevenda), que esta no
 Uso: python segunda.py [--venda] [--para <numero ou jid>] [--sem-enviar]
 Mes do placar = mes de ontem: na segunda que cai no dia 1, vai o fechamento do mes anterior.
 Imprime so o que nao e segredo (nada de nome de cliente)."""
-import calendar
 import json
 import os
 import shutil
@@ -66,11 +65,12 @@ def fotografar(dados, saida):
         raise SystemExit("imagem nao gerada")
 
 
-def enviar(para, url, legenda):
+def enviar(para, url):
+    """So a imagem, sem texto (pedido do Diego, 02/12/2026)."""
     chave = os.environ.get("CHATSTART_API_KEY") or Path(
         os.environ["APPDATA"], "perffec-segredos", "chatstart-api-key.txt").read_text(encoding="utf-8-sig").strip()
     corpo = {"id_whatsapp": CONEXAO, "number": para, "url": url, "mediatype": "image",
-             "caption": legenda, "skip_intervencao": True}
+             "skip_intervencao": True}
     req = urllib.request.Request(API + "/whatsapp/mensagem/midia", data=json.dumps(corpo).encode(),
                                  method="POST", headers={"X-API-Key": chave, "Content-Type": "application/json"})
     try:
@@ -82,33 +82,6 @@ def enviar(para, url, legenda):
     print("envio:", "ok" if ok else resp)
     if not ok:
         raise SystemExit(1)
-
-
-def legenda_de(dados, agora):
-    ano, m = map(int, dados["mes"].split("-"))
-    meta = sum(p["meta"] for p in dados["pessoas"])
-    tot = sum(p["vendido"] for p in dados["pessoas"])
-    mes = MESES[m - 1]
-    if (agora.year, agora.month) != (ano, m):
-        return f"🏁 Fechamento de {mes}: o time vendeu {k(tot)} de {k(meta)} ({tot / meta:.0%})."
-    if tot >= meta:
-        return f"🏆 Meta de {mes} batida: {k(tot)} de {k(meta)}!"
-    dias = calendar.monthrange(ano, m)[1] - dados["dia"]
-    return (f"🔥 Corrida da meta de {mes}: o time está em {k(tot)} de {k(meta)} ({tot / meta:.0%}). "
-            f"Faltam {k(meta - tot)} em {dias} dias. Boa semana de vendas!")
-
-
-def legenda_venda(dados, novas):
-    ano, m = map(int, dados["mes"].split("-"))
-    meta = sum(p["meta"] for p in dados["pessoas"])
-    tot = sum(p["vendido"] for p in dados["pessoas"])
-    quem = " e ".join(f"{n} (+{k(v)})" for n, v in novas)
-    linha = f"💰 Venda nova no placar: {quem}!"
-    if tot >= meta:
-        return f"{linha} 🏆 Meta de {MESES[m - 1]} batida: o time está em {k(tot)} de {k(meta)}!"
-    dias = calendar.monthrange(ano, m)[1] - dados["dia"]
-    return (f"{linha} O time está em {k(tot)} de {k(meta)} ({tot / meta:.0%}). "
-            f"Faltam {k(meta - tot)} em {dias} dias.")
 
 
 def publicar(arquivos, msg):
@@ -151,8 +124,6 @@ def main():
             publicar(["dados.json", "estado.json"], f"dados {agora:%d/%m %H:%M}")
         return
 
-    legenda = legenda_venda(dados, novas) if vigia else legenda_de(dados, agora)
-    print("legenda:", legenda)
     nome = f"placar-{agora:%Y-%m-%d-%H%M}.png"
     (AQUI / "imagens").mkdir(exist_ok=True)
     fotografar(dados, AQUI / "imagens" / nome)
@@ -170,7 +141,7 @@ def main():
         except Exception:
             pass
         time.sleep(5)
-    enviar(para, url, legenda)
+    enviar(para, url)
 
 
 if __name__ == "__main__":

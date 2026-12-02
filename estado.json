@@ -1,7 +1,1 @@
-{
- "mes": "2026-12",
- "vendido": {
-  "Paulo": 0,
-  "Ana": 0
- }
-}
+{"mes": "2026-12", "vendido": {"Paulo": -1000, "Ana": 0}}

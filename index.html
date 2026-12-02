@@ -45,21 +45,22 @@
   }
   .card.time { border: 2px solid var(--ouro); }
   .card.bateu { border: 2px solid var(--ouro); }
-  .rotulo { font-size: clamp(12px, 1vw, 15px); font-weight: 800; letter-spacing: 3px; color: var(--muted); }
-  .pos { font-size: clamp(14px, 1.3vw, 20px); font-weight: 900; color: var(--ouro); letter-spacing: 1px; }
-  .rosca { position: relative; width: min(100%, 44vh); aspect-ratio: 1; margin: 2.2vh 0; }
-  .time .rosca { width: min(100%, 50vh); }
+  .rotulo { font-size: clamp(13px, 1.1vw, 17px); font-weight: 800; letter-spacing: 3px; color: var(--muted); }
+  .nome { font-size: clamp(22px, 2.2vw, 36px); font-weight: 900; display: flex; align-items: center; gap: 10px; line-height: 1.1; }
+  .nome i { width: 16px; height: 16px; border-radius: 4px; }
+  .meta-l { font-size: clamp(12px, .95vw, 15px); font-weight: 800; letter-spacing: 3px; color: var(--muted); margin-top: 1.6vh; }
+  .meta-v { font-size: clamp(30px, 3.6vw, 60px); font-weight: 900; line-height: 1; color: var(--ouro); font-variant-numeric: tabular-nums; }
+  .time .meta-v { font-size: clamp(38px, 4.6vw, 76px); }
+  .rosca { position: relative; width: min(100%, 38vh); aspect-ratio: 1; margin: 2.4vh 0 1.6vh; }
+  .time .rosca { width: min(100%, 44vh); }
   .rosca svg { width: 100%; height: 100%; display: block; }
   .rosca .c { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .rosca .pc { font-size: clamp(26px, 3.4vw, 56px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
-  .rosca .pc-sub { font-size: clamp(12px, 1vw, 16px); color: var(--muted); margin-top: 4px; }
-  .nome { font-size: clamp(20px, 2vw, 32px); font-weight: 900; display: flex; align-items: center; gap: 10px; }
-  .nome i { width: 14px; height: 14px; border-radius: 4px; }
-  .val { font-size: clamp(16px, 1.6vw, 26px); font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
-  .de { font-size: clamp(13px, 1.1vw, 17px); color: var(--muted); margin-top: 2px; }
-  .sit { font-size: clamp(14px, 1.25vw, 19px); color: var(--txt2); margin-top: 1.6vh; font-weight: 600; }
-  .bateu .sit { color: var(--ouro); font-weight: 900; }
-  .leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: clamp(12px, 1vw, 15px); color: var(--txt2); }
+  .rosca .pc-l { font-size: clamp(11px, .85vw, 14px); font-weight: 800; letter-spacing: 3px; color: var(--muted); }
+  .rosca .pc { font-size: clamp(20px, 2.4vw, 40px); font-weight: 900; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .time .rosca .pc { font-size: clamp(24px, 2.8vw, 48px); }
+  .sit { font-size: clamp(15px, 1.35vw, 21px); color: var(--txt2); font-weight: 700; }
+  .bateu .sit, .time.bateu .sit { color: var(--ouro); font-weight: 900; }
+  .leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: clamp(12px, 1vw, 15px); color: var(--txt2); margin-top: 1.2vh; }
   .leg span { display: inline-flex; align-items: center; gap: 6px; }
   .leg i { width: 10px; height: 10px; border-radius: 3px; }
   .rodape { color: var(--muted); font-size: clamp(11px, .9vw, 14px); margin-top: 2vh; text-align: right; }
@@ -116,21 +117,25 @@ fetch('dados.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
     : `Faltam <b>${k(meta - tot)}</b> em <b>${dias} dia${dias === 1 ? '' : 's'}</b>`;
 
   const ord = [...pessoas].sort((x, y) => y.vendido / y.meta - x.vendido / x.meta);
-  const POS = ['1º LUGAR', '2º LUGAR', '3º LUGAR'];
+  const pct = (v, mt) => Math.round(v / mt * 100) + '%';
+  const sit = (v, mt) => v >= mt ? '🏆 Bateu! +' + k(v - mt) : 'faltam ' + k(mt - v) + ' · ' + pct(v, mt);
+  const timeBateu = tot >= meta;
   document.getElementById('linha').style.gridTemplateColumns = `1.25fr repeat(${pessoas.length}, 1fr)`;
   document.getElementById('linha').innerHTML =
-    `<div class="card time"><div class="rotulo">META DO TIME</div>
+    `<div class="card time ${timeBateu ? 'bateu' : ''}"><div class="rotulo">TIME</div>
+      <div class="meta-l">META</div><div class="meta-v">${k(meta)}</div>
       <div class="rosca"><svg id="r-time" viewBox="0 0 200 200"></svg>
-        <div class="c"><div class="pc">${Math.round(tot / meta * 100)}%</div><div class="pc-sub">${k(tot)} de ${k(meta)}</div></div></div>
+        <div class="c"><div class="pc-l">VENDIDO</div><div class="pc">${k(tot)}</div></div></div>
+      <div class="sit">${sit(tot, meta)}</div>
       <div class="leg">${pessoas.map((p) => `<span><i style="background:${COR[p.nome]}"></i>${p.nome}</span>`).join('')}<span><i style="background:var(--falta)"></i>Falta</span></div></div>` +
-    ord.map((p, i) => {
+    ord.map((p) => {
       const bateu = p.vendido >= p.meta;
-      return `<div class="card ${bateu ? 'bateu' : ''}"><div class="pos">${p.vendido ? POS[i] : '&nbsp;'}</div>
-        <div class="rosca"><svg id="r-${p.nome}" viewBox="0 0 200 200"></svg>
-          <div class="c"><div class="pc">${Math.round(p.vendido / p.meta * 100)}%</div></div></div>
+      return `<div class="card ${bateu ? 'bateu' : ''}">
         <div class="nome"><i style="background:${COR[p.nome]}"></i>${p.nome}</div>
-        <div class="val">${k(p.vendido)}</div><div class="de">de ${k(p.meta)}</div>
-        <div class="sit">${bateu ? '🏆 Bateu! +' + k(p.vendido - p.meta) : 'faltam ' + k(p.meta - p.vendido)}</div></div>`;
+        <div class="meta-l">META</div><div class="meta-v">${k(p.meta)}</div>
+        <div class="rosca"><svg id="r-${p.nome}" viewBox="0 0 200 200"></svg>
+          <div class="c"><div class="pc-l">VENDIDO</div><div class="pc">${k(p.vendido)}</div></div></div>
+        <div class="sit">${sit(p.vendido, p.meta)}</div></div>`;
     }).join('');
 
   // Time: uma fatia por vendedor (ordem fixa) + cinza do que falta.

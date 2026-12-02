@@ -105,7 +105,10 @@ function fatia(svg, a0, a1, cor, r, esp) {
   svg.appendChild(p);
 }
 
-fetch('dados.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+const FONTE = location.hostname.endsWith('vercel.app')
+  ? 'https://raw.githubusercontent.com/diegohenriquemoraes-eng/placar-perffec/main/dados.json?t=' + Date.now()
+  : 'dados.json';
+fetch(FONTE, { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   const [ano, m] = d.mes.split('-').map(Number);
   const pessoas = d.pessoas.filter((p) => COR[p.nome]);
   document.getElementById('titulo').textContent = `${MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1)} está em jogo 🔥`;

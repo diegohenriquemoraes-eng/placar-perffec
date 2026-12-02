@@ -1,10 +1,16 @@
-name: Placar no grupo (segunda 8h)
+name: Placar no grupo (segunda 8h e venda nova)
 
 on:
   schedule:
-    - cron: "40 10 * * 1"   # 7h40 em Brasília; o passo "Esperar" segura até as 8h
+    - cron: "40 10 * * 1"        # segunda 7h40 em Brasília; o passo "Esperar" segura até as 8h
+    - cron: "*/15 10-23 * * *"   # vigia de venda nova, 7h às 20h45 em Brasília
   workflow_dispatch:
     inputs:
+      modo:
+        description: "segunda (manda sempre) ou venda (só se entrou venda)"
+        type: choice
+        options: [segunda, venda]
+        default: segunda
       para:
         description: "Número ou jid de teste (vazio = grupo Comercial Perffec)"
         type: string
@@ -50,7 +56,7 @@ jobs:
         run: printf '%s' "$S_WESALES" > codigo/WeSales/wesales_api_config.txt
 
       - name: Esperar até as 8h de Brasília
-        if: github.event_name == 'schedule'
+        if: github.event.schedule == '40 10 * * 1'
         run: |
           alvo=$(date -u -d "today 11:00" +%s); agora=$(date -u +%s)
           if [ "$agora" -lt "$alvo" ]; then sleep $((alvo - agora)); fi
@@ -61,8 +67,12 @@ jobs:
           CHATSTART_API_KEY: ${{ secrets.CHATSTART_API_KEY }}
           PYTHONIOENCODING: utf-8
           PARA: ${{ inputs.para }}
+          VENDA: ${{ github.event.schedule == '*/15 10-23 * * *' || inputs.modo == 'venda' }}
         run: |
-          if [ -n "$PARA" ]; then python segunda.py --para "$PARA"; else python segunda.py; fi
+          args=()
+          [ "$VENDA" = "true" ] && args+=(--venda)
+          [ -n "$PARA" ] && args+=(--para "$PARA")
+          python segunda.py "${args[@]}"
 
       - name: Apagar segredo
         if: always()

@@ -1,6 +1,6 @@
-"""Rotina de segunda, 8h (GitHub Actions): placar em imagem no grupo "Comercial Perffec" do WhatsApp.
+"""Placar em imagem no grupo "Comercial Perffec" do WhatsApp (GitHub Actions): toda segunda 8h e a cada venda nova.
 Envia pelo numero da pre-venda (ChatStart, conexao perffecprevenda), que esta no grupo.
-Uso: python segunda.py [--para <numero ou jid>] [--sem-enviar]
+Uso: python segunda.py [--venda] [--para <numero ou jid>] [--sem-enviar]
 Mes do placar = mes de ontem: na segunda que cai no dia 1, vai o fechamento do mes anterior.
 Imprime so o que nao e segredo (nada de nome de cliente)."""
 import calendar
@@ -98,16 +98,61 @@ def legenda_de(dados, agora):
             f"Faltam {k(meta - tot)} em {dias} dias. Boa semana de vendas!")
 
 
+def legenda_venda(dados, novas):
+    ano, m = map(int, dados["mes"].split("-"))
+    meta = sum(p["meta"] for p in dados["pessoas"])
+    tot = sum(p["vendido"] for p in dados["pessoas"])
+    quem = " e ".join(f"{n} (+{k(v)})" for n, v in novas)
+    linha = f"💰 Venda nova no placar: {quem}!"
+    if tot >= meta:
+        return f"{linha} 🏆 Meta de {MESES[m - 1]} batida: o time está em {k(tot)} de {k(meta)}!"
+    dias = calendar.monthrange(ano, m)[1] - dados["dia"]
+    return (f"{linha} O time está em {k(tot)} de {k(meta)} ({tot / meta:.0%}). "
+            f"Faltam {k(meta - tot)} em {dias} dias.")
+
+
+def publicar(arquivos, msg):
+    """Commit e push no repo publico (so totais por pessoa e a imagem)."""
+    git = ["git", "-c", "user.name=placar-bot", "-c", "user.email=placar-bot@users.noreply.github.com"]
+    subprocess.run(git + ["add", *arquivos], cwd=AQUI, check=True)
+    if subprocess.run(git + ["diff", "--cached", "--quiet"], cwd=AQUI).returncode == 0:
+        return
+    subprocess.run(git + ["commit", "-q", "-m", msg], cwd=AQUI, check=True)
+    for _ in range(3):
+        if subprocess.run(git + ["push", "-q"], cwd=AQUI).returncode == 0:
+            return
+        subprocess.run(git + ["pull", "-q", "--rebase"], cwd=AQUI, check=True)
+    raise SystemExit("push falhou")
+
+
 def main():
+    """Sem --venda: rotina de segunda (manda sempre; mes de ontem).
+    Com --venda: vigia (a cada 15 min); manda so se a soma de algum vendedor subiu desde a ultima vez."""
     a = sys.argv[1:]
     para = a[a.index("--para") + 1] if "--para" in a else GRUPO
+    vigia = "--venda" in a
     agora = datetime.now(timezone(timedelta(hours=-3))).replace(tzinfo=None)
-    mes = (agora - timedelta(days=1)).strftime("%Y-%m")
+    mes = agora.strftime("%Y-%m") if vigia else (agora - timedelta(days=1)).strftime("%Y-%m")
     dados = montar(mes, agora.date(), agora)
-    legenda = legenda_de(dados, agora)
-    print("mes:", mes)
-    print("legenda:", legenda)
 
+    arq_estado = AQUI / "estado.json"
+    estado = json.loads(arq_estado.read_text(encoding="utf-8")) if arq_estado.exists() else {}
+    antes = estado.get("vendido", {}) if estado.get("mes") == mes else {}
+    atual = {p["nome"]: p["vendido"] for p in dados["pessoas"]}
+    novas = [(n, v - antes.get(n, 0)) for n, v in atual.items() if v - antes.get(n, 0) > 0.5]
+    primeira = vigia and not estado  # primeira rodada da vigia: so grava a base, nao manda nada
+
+    (AQUI / "dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    arq_estado.write_text(json.dumps({"mes": mes, "vendido": atual}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("mes:", mes, "| vendas novas:", len(novas))
+
+    if vigia and (primeira or not novas):
+        if "--sem-enviar" not in a:
+            publicar(["dados.json", "estado.json"], f"dados {agora:%d/%m %H:%M}")
+        return
+
+    legenda = legenda_venda(dados, novas) if vigia else legenda_de(dados, agora)
+    print("legenda:", legenda)
     nome = f"placar-{agora:%Y-%m-%d-%H%M}.png"
     (AQUI / "imagens").mkdir(exist_ok=True)
     fotografar(dados, AQUI / "imagens" / nome)
@@ -116,10 +161,7 @@ def main():
         return
 
     # A imagem vai para o repo publico; o ChatStart busca pela URL raw.
-    git = ["git", "-c", "user.name=placar-bot", "-c", "user.email=placar-bot@users.noreply.github.com"]
-    subprocess.run(git + ["add", f"imagens/{nome}"], cwd=AQUI, check=True)
-    subprocess.run(git + ["commit", "-q", "-m", f"placar {agora:%d/%m/%Y %H:%M}"], cwd=AQUI, check=True)
-    subprocess.run(git + ["push", "-q"], cwd=AQUI, check=True)
+    publicar([f"imagens/{nome}", "dados.json", "estado.json"], f"placar {agora:%d/%m/%Y %H:%M}")
     url = f"https://raw.githubusercontent.com/{REPO_IMG}/main/imagens/{nome}"
     for _ in range(36):
         try:

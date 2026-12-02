@@ -27,7 +27,7 @@ Dez/2026: Paulo 240 mil, Ana 170 mil (time 410 mil).
 ## Decisões
 - **Diego fora do placar SEMPRE** (16/11/2026, reconfirmado em 02/12/2026): só os vendedores, hoje Paulo e Ana;
   meta do time = soma das metas deles. `ORDEM` em `placar.py` e `COR` em `index.html`. Vendedor novo = entrar nos dois.
-- As colunas se ajustam ao número de vendedores (02/12/2026).
+- Layout (02/12/2026): meta GRANDE no topo de cada cartão (time e vendedor); o círculo enche com as vendas e no centro vai o TOTAL VENDIDO em R$, nunca a %; a % fica pequena embaixo, junto do "faltam". Colunas se ajustam ao número de vendedores.
 - Cor fixa por pessoa (Paulo azul, Thaynara laranja, Ana verde-água), cinza = o que falta.
 - Cards por pessoa ordenados por % da própria meta. A Gamificação (Placar do Método) proíbe ranking;
   este placar de vendas foi pedido explicitamente pelo Diego. São coisas separadas.

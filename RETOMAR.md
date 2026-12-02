@@ -15,7 +15,7 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
   que é membro do grupo. Se esse número sair do grupo ou a conexão cair, o envio falha.
 - Mês do placar = mês de ontem: a segunda que cai no dia 1 manda o fechamento do mês anterior.
 - Teste: Actions › "Placar no grupo" › Run workflow, com um número em "para" (vazio = grupo).
-  Teste de 02/12/2026 para o número do Diego (5519971238679): chegou.
+  Testes de 02/12/2026: número do Diego (5519971238679) e o próprio grupo às 16:58 — os dois chegaram.
 - Segredos do repo: `GH_PAT` (lê o coletor no perffec-claude), `WESALES_CONFIG_TXT`, `CHATSTART_API_KEY`.
 
 ## Atualizar a página à mão

@@ -7,20 +7,23 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
 - **Repo PÚBLICO** `diegohenriquemoraes-eng/placar-perffec` (ramo `main`): público de propósito, porque a imagem
   precisa de URL aberta para o ChatStart buscar. Nada de segredo nem de nome de cliente aqui; logs só com totais.
 
-## Rotina de segunda, 8h (no ar desde 02/12/2026; não depende do notebook)
-- GitHub Actions `segunda.yml`: começa às 7h40 de Brasília e espera até as 8h (o agendamento do GitHub atrasa às vezes).
-- `segunda.py`: puxa o WeSales → fotografa a página com o Chrome → grava a PNG em `imagens/` e dá push →
-  manda a imagem com legenda pelo ChatStart (`/whatsapp/mensagem/midia`) ao grupo **Comercial Perffec**
-  (`120363375858768703@g.us`), saindo do **número da pré-venda** (conexão `perffecprevenda`, id 31710, 19 97122-7795),
-  que é membro do grupo. Se esse número sair do grupo ou a conexão cair, o envio falha.
-- Mês do placar = mês de ontem: a segunda que cai no dia 1 manda o fechamento do mês anterior.
-- Teste: Actions › "Placar no grupo" › Run workflow, com um número em "para" (vazio = grupo).
-  Testes de 02/12/2026: número do Diego (5519971238679) e o próprio grupo às 16:58 — os dois chegaram.
+## No grupo: toda segunda 8h e a cada venda nova (no ar desde 02/12/2026; não depende do notebook)
+- GitHub Actions `segunda.yml`, script `segunda.py`. Envio pelo ChatStart (`/whatsapp/mensagem/midia`) ao grupo
+  **Comercial Perffec** (`120363375858768703@g.us`), saindo do **número da pré-venda** (conexão `perffecprevenda`,
+  id 31710, 19 97122-7795), que é membro do grupo. Se esse número sair do grupo ou a conexão cair, o envio falha.
+- **Segunda:** começa às 7h40 de Brasília e espera até as 8h. Mês = mês de ontem (segunda dia 1 = fechamento do anterior).
+- **Venda nova (vigia):** a cada 15 min, das 7h às 20h45. Compara o vendido de cada vendedor com `estado.json`;
+  se subiu, posta a imagem com "💰 Venda nova no placar: Paulo (+R$ X mil)!". Venda de madrugada sai às 7h.
+  Sem venda nova, só grava `dados.json`/`estado.json`. Venda do Diego não entra (ele está fora do placar).
+- A **página** no ar lê `dados.json` direto do GitHub, então se atualiza sozinha com a vigia (cache de até 5 min).
+- Teste: Actions › "Placar no grupo" › Run workflow (modo segunda/venda; "para" com número = teste, vazio = grupo).
+  Testes de 02/12/2026: número do Diego e o grupo (segunda), e a vigia com venda fictícia para o número do Diego: ok.
 - Segredos do repo: `GH_PAT` (lê o coletor no perffec-claude), `WESALES_CONFIG_TXT`, `CHATSTART_API_KEY`.
+- A skill `venda-perffec` (passo 6) sabe que o placar posta sozinho: não postar à mão.
 
 ## Atualizar a página à mão
 `python atualizar.py` → puxa o mês no WeSales, grava `dados.json` e publica na Vercel (mesmo link).
-`--sem-deploy` só grava. A página NÃO se atualiza sozinha (a rotina de segunda só manda a imagem).
+Só é preciso para publicar mudança de layout (`index.html`); os números a página já puxa do GitHub.
 Metas e regra de quem vendeu vêm de `Perffec/Claude/WeSales/gerar_meta_consultores.py` (`METAS_VIGENCIA`); mudar lá.
 Dez/2026: Paulo 240 mil, Ana 170 mil (time 410 mil).
 

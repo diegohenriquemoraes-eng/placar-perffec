@@ -103,6 +103,11 @@ def main():
     Com --venda: vigia (a cada 15 min); manda so se a soma de algum vendedor subiu desde a ultima vez."""
     a = sys.argv[1:]
     para = a[a.index("--para") + 1] if "--para" in a else GRUPO
+    # O WhatsApp do Diego nunca recebe o placar (Diego, 02/12/2026): sai do numero da pre-venda e a Thamiris ve
+    # tudo no ChatStart. So o grupo Comercial Perffec; teste com --sem-enviar.
+    import hashlib  # repo publico: o numero nao aparece, so o hash dos 8 ultimos digitos
+    if hashlib.sha256("".join(c for c in para if c.isdigit())[-8:].encode()).hexdigest()[:16] == "178eccc41e8e807e":
+        raise SystemExit("placar: o numero do Diego nao recebe o placar; use o grupo ou --sem-enviar")
     vigia = "--venda" in a
     agora = datetime.now(timezone(timedelta(hours=-3))).replace(tzinfo=None)
     mes = agora.strftime("%Y-%m") if vigia else (agora - timedelta(days=1)).strftime("%Y-%m")

@@ -17,8 +17,9 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
 - **Só a imagem, sem texto** (pedido do Diego, 02/12/2026): nem na segunda nem na venda nova vai legenda.
   Sem venda nova, só grava `dados.json`/`estado.json`. Venda do Diego não entra (ele está fora do placar).
 - A **página** no ar lê `dados.json` direto do GitHub, então se atualiza sozinha com a vigia (cache de até 5 min).
-- Teste: Actions › "Placar no grupo" › Run workflow (modo segunda/venda; "para" com número = teste, vazio = grupo).
-  Testes de 02/12/2026: número do Diego e o grupo (segunda), e a vigia com venda fictícia para o número do Diego: ok.
+- Teste: Actions › "Placar no grupo" › Run workflow (modo segunda/venda; "para" vazio = grupo) ou `python segunda.py --sem-enviar`.
+  **O número do Diego NUNCA recebe o placar** (02/12/2026, `segunda.py` recusa): a Thamiris vê no ChatStart tudo o que o número
+  da pré-venda manda. Os testes de 02/12 que foram ao número dele foram apagados da conversa.
 - Segredos do repo: `GH_PAT` (lê o coletor no perffec-claude), `WESALES_CONFIG_TXT`, `CHATSTART_API_KEY`.
 - A skill `venda-perffec` (passo 6) sabe que o placar posta sozinho: não postar à mão.
 

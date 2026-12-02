@@ -1,0 +1,69 @@
+name: Placar no grupo (segunda 8h)
+
+on:
+  schedule:
+    - cron: "40 10 * * 1"   # 7h40 em Brasília; o passo "Esperar" segura até as 8h
+  workflow_dispatch:
+    inputs:
+      para:
+        description: "Número ou jid de teste (vazio = grupo Comercial Perffec)"
+        type: string
+        default: ""
+
+concurrency:
+  group: placar-segunda
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Coletor do WeSales (perffec-claude, só o necessário)
+        uses: actions/checkout@v4
+        with:
+          repository: diegohenriquemoraes-eng/perffec-claude
+          token: ${{ secrets.GH_PAT }}
+          path: codigo
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /WeSales/gerar_meta_consultores.py
+            /WeSales/_helper.py
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fonte de emoji
+        run: sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+
+      - name: Segredo do WeSales
+        env:
+          S_WESALES: ${{ secrets.WESALES_CONFIG_TXT }}
+        run: printf '%s' "$S_WESALES" > codigo/WeSales/wesales_api_config.txt
+
+      - name: Esperar até as 8h de Brasília
+        if: github.event_name == 'schedule'
+        run: |
+          alvo=$(date -u -d "today 11:00" +%s); agora=$(date -u +%s)
+          if [ "$agora" -lt "$alvo" ]; then sleep $((alvo - agora)); fi
+
+      - name: Gerar e enviar
+        env:
+          WESALES_DIR: ${{ github.workspace }}/codigo/WeSales
+          CHATSTART_API_KEY: ${{ secrets.CHATSTART_API_KEY }}
+          PYTHONIOENCODING: utf-8
+          PARA: ${{ inputs.para }}
+        run: |
+          if [ -n "$PARA" ]; then python segunda.py --para "$PARA"; else python segunda.py; fi
+
+      - name: Apagar segredo
+        if: always()
+        run: rm -f codigo/WeSales/wesales_api_config.txt

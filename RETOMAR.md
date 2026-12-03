@@ -23,6 +23,13 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
 - Segredos do repo: `GH_PAT` (lê o coletor no perffec-claude), `WESALES_CONFIG_TXT`, `CHATSTART_API_KEY`.
 - A skill `venda-perffec` (passo 6) sabe que o placar posta sozinho: não postar à mão.
 
+## Trava de venda no WeSales (03/12/2026)
+- `trava.yml` a cada 5 min (24 h) e um passo antes de cada rodada do placar rodam `perffec-claude/WeSales/trava_venda.py`:
+  card do funil Comercial em Vendidos/won que não está em `vendas_liberadas.json` volta para Assinatura de contrato
+  (nota no contato + aviso no ntfy, segredo `NTFY_URL`). Por isso venda posta pelo vendedor não chega ao placar.
+- Só o Claude libera: `trava_venda.py liberar <card> <envelope assinado>`. Regra completa no `CLAUDE.md` da Perffec.
+- Layout novo (azul-escuro, ritmo esperado, por dia útil) está só no notebook, sem commit, aguardando o Diego dizer se vai ao ar.
+
 ## Atualizar a página à mão
 `python atualizar.py` → puxa o mês no WeSales, grava `dados.json` e publica na Vercel (mesmo link).
 Só é preciso para publicar mudança de layout (`index.html`); os números a página já puxa do GitHub.

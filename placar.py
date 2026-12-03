@@ -20,7 +20,7 @@ def montar(mes, hoje, agora):
     ano, m = map(int, mes.split("-"))
     dia = hoje.day if (hoje.year, hoje.month) == (ano, m) else calendar.monthrange(ano, m)[1]
     with contextlib.redirect_stdout(io.StringIO()):  # o coletor pode imprimir cliente: nao vai para log
-        vendas = g.coletar(mes)
+        vendas = g.coletar(mes, so_liberadas=True)
     metas = g.metas_do_mes(mes)
     return {
         "mes": mes, "dia": dia, "atualizado": agora.strftime("%d/%m %H:%M"),

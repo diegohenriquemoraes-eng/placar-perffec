@@ -27,6 +27,7 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
 - `trava.yml` a cada 5 min (24 h) e um passo antes de cada rodada do placar rodam `perffec-claude/WeSales/trava_venda.py`:
   card do funil Comercial em Vendidos/won que não está em `vendas_liberadas.json` volta para Assinatura de contrato
   (nota no contato + aviso no ntfy, segredo `NTFY_URL`). Por isso venda posta pelo vendedor não chega ao placar.
+- E o placar só soma card liberado (`coletar(mes, so_liberadas=True)`): venda sem contrato assinado nunca aparece, nem por um minuto.
 - Só o Claude libera: `trava_venda.py liberar <card> <envelope assinado>`. Regra completa no `CLAUDE.md` da Perffec.
 - Layout novo (azul-escuro, ritmo esperado, por dia útil) está só no notebook, sem commit, aguardando o Diego dizer se vai ao ar.
 

@@ -1,0 +1,48 @@
+name: Trava de venda no WeSales (a cada 5 min)
+
+# So o Claude da a venda, depois do contrato assinado na Clicksign (Diego, 03/12/2026).
+# Card posto como vendido sem liberacao volta para "Assinatura de contrato". Log so com contagem.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: trava-venda
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  trava:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Trava (perffec-claude, so o necessario)
+        uses: actions/checkout@v4
+        with:
+          repository: diegohenriquemoraes-eng/perffec-claude
+          token: ${{ secrets.GH_PAT }}
+          path: codigo
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /WeSales/trava_venda.py
+            /WeSales/_helper.py
+            /WeSales/vendas_liberadas.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rodar a trava
+        env:
+          S_WESALES: ${{ secrets.WESALES_CONFIG_TXT }}
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          PYTHONIOENCODING: utf-8
+        run: |
+          printf '%s' "$S_WESALES" > codigo/WeSales/wesales_api_config.txt
+          python codigo/WeSales/trava_venda.py > /dev/null 2>&1 && echo "trava ok" || { echo "trava falhou"; rm -f codigo/WeSales/wesales_api_config.txt; exit 1; }
+          rm -f codigo/WeSales/wesales_api_config.txt

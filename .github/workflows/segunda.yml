@@ -42,6 +42,8 @@ jobs:
           sparse-checkout: |
             /WeSales/gerar_meta_consultores.py
             /WeSales/_helper.py
+            /WeSales/trava_venda.py
+            /WeSales/vendas_liberadas.json
 
       - uses: actions/setup-python@v5
         with:
@@ -60,6 +62,12 @@ jobs:
         run: |
           alvo=$(date -u -d "today 11:00" +%s); agora=$(date -u +%s)
           if [ "$agora" -lt "$alvo" ]; then sleep $((alvo - agora)); fi
+
+      - name: Trava de venda antes do placar (card vendido sem contrato assinado volta)
+        env:
+          NTFY_URL: ${{ secrets.NTFY_URL }}
+          PYTHONIOENCODING: utf-8
+        run: python codigo/WeSales/trava_venda.py > /dev/null 2>&1 && echo "trava ok" || { echo "trava falhou"; exit 1; }
 
       - name: Gerar e enviar
         env:

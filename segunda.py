@@ -49,7 +49,7 @@ class Calado(SimpleHTTPRequestHandler):
 
 def fotografar(dados, saida):
     with tempfile.TemporaryDirectory() as d:
-        for f in ("index.html", "manifest.webmanifest", "apple-touch-icon.png"):
+        for f in ("index.html", "manifest.webmanifest", "apple-touch-icon.png", "logo-perffec.png", "Archivo.ttf"):
             shutil.copy(AQUI / f, d)
         Path(d, "dados.json").write_text(json.dumps(dados, ensure_ascii=False), encoding="utf-8")
         srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Calado, directory=d))

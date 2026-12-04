@@ -29,7 +29,6 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
   (nota no contato + aviso no ntfy, segredo `NTFY_URL`). Por isso venda posta pelo vendedor não chega ao placar.
 - E o placar só soma card liberado (`coletar(mes, so_liberadas=True)`): venda sem contrato assinado nunca aparece, nem por um minuto.
 - Só o Claude libera: `trava_venda.py liberar <card> <envelope assinado>`. Regra completa no `CLAUDE.md` da Perffec.
-- Layout novo (azul-escuro, ritmo esperado, por dia útil) está só no notebook, sem commit, aguardando o Diego dizer se vai ao ar.
 
 ## Atualizar a página à mão
 `python atualizar.py` → puxa o mês no WeSales, grava `dados.json` e publica na Vercel (mesmo link).
@@ -40,7 +39,12 @@ Dez/2026: Paulo 240 mil, Ana 170 mil (time 410 mil).
 ## Decisões
 - **Diego fora do placar SEMPRE** (16/11/2026, reconfirmado em 02/12/2026): só os vendedores, hoje Paulo e Ana;
   meta do time = soma das metas deles. `ORDEM` em `placar.py` e `COR` em `index.html`. Vendedor novo = entrar nos dois.
-- Layout (02/12/2026): meta GRANDE no topo de cada cartão (time e vendedor); o círculo enche com as vendas e no centro vai o TOTAL VENDIDO em R$, nunca a %; a % fica pequena embaixo, junto do "faltam". Colunas se ajustam ao número de vendedores.
+- **Layout (04/12/2026, aprovado pelo Diego): identidade da Perffec** — fundo preto `#141414`, verde `#3E7459` (texto `#7fb596`),
+  branco, fonte Archivo (`Archivo.ttf`) e o logo `logo-perffec.png` (de `posts-perffec`). Em cada cartão: "META" com o valor ao lado
+  e, embaixo, "FALTA" com o valor ao lado (meta batida: "BATEU 🏆 +R$ X"); o círculo enche com as vendas e no centro vai o VENDIDO em R$.
+  **Nenhuma porcentagem** no quadro e nada de "Faltam X em N dias" no topo. Colunas se ajustam ao número de vendedores.
+  Logo e fonte novos precisam estar na lista de `fotografar` do `segunda.py`.
+- O layout azul-escuro com ritmo esperado (não aprovado) ficou no `git stash` deste repo, caso ele queira rever.
 - Cor fixa por pessoa (Paulo azul, Thaynara laranja, Ana verde-água), cinza = o que falta.
 - Cards por pessoa ordenados por % da própria meta. A Gamificação (Placar do Método) proíbe ranking;
   este placar de vendas foi pedido explicitamente pelo Diego. São coisas separadas.

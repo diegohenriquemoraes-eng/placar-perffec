@@ -46,6 +46,7 @@ Dez/2026: Paulo 240 mil, Ana 170 mil (time 410 mil).
   este placar de vendas foi pedido explicitamente pelo Diego. São coisas separadas.
 
 ## Armadilhas já pagas
+- **Cron do GitHub não é confiável (04/12/2026):** o `*/15` do placar rodou 1 vez no dia e a trava `*/5` parou às 07h47; a venda da Atelier KC (Ana) só foi ao grupo com Run workflow à mão. Por isso a venda é dada com `trava_venda.py dar <card> <envelope> <valor>`, que dispara este workflow (modo venda) na hora pela API (GH_TOKEN ou `gh`). O cron fica só como rede de segurança.
 - O login da Vercel no notebook expira em horas: não serve para publicar pela nuvem (por isso a imagem mora no GitHub).
 - O ChatStart não lista grupos; o jid do grupo saiu do WhatsApp Web (`WAWebChatCollection`).
 

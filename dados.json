@@ -1,7 +1,7 @@
 {
  "mes": "2026-12",
  "dia": 4,
- "atualizado": "04/12 07:26",
+ "atualizado": "04/12 14:52",
  "pessoas": [
   {
    "nome": "Paulo",
@@ -12,8 +12,8 @@
   {
    "nome": "Ana",
    "meta": 170000,
-   "vendido": 0,
-   "vendas": 0
+   "vendido": 49811.0,
+   "vendas": 1
   }
  ]
 }

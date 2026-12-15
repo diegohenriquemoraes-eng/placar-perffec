@@ -13,7 +13,7 @@ import gerar_meta_consultores as g  # noqa: E402
 
 # So os vendedores: o Diego fica fora do placar sempre (pedido dele, 16/11/2026 e 02/12/2026),
 # e a meta do placar e a soma das metas dos vendedores. Vendedor novo = entrar aqui e no COR do index.html.
-ORDEM = ["Paulo Fernando", "Ana Souza"]  # Thaynara saiu em 19/11/2026
+ORDEM = ["Paulo Fernando"]  # Thaynara saiu em 19/11/2026; Ana em 15/12/2026
 
 
 def montar(mes, hoje, agora):

@@ -39,6 +39,7 @@ Dez/2026 (Diego, 28/12): Paulo e Vinicius com 150 mil cada (time 300 mil). Vende
 ## Decisões
 - **Diego fora do placar SEMPRE** (16/11/2026, reconfirmado em 02/12/2026): só os vendedores, hoje Paulo e Vinicius (entrou em 28/12/2026; Ana saiu em 15/12);
   meta do time = soma das metas deles. `ORDEM` em `placar.py` e `COR` em `index.html`. Vendedor novo = entrar nos dois.
+- **Cartões alinhados (Diego, 28/12/2026):** TIME e vendedores têm a mesma largura e as mesmas medidas; nome, meta, falta e círculo ficam na mesma altura. Todo vendedor mostra as mesmas informações.
 - **Layout (04/12/2026, aprovado pelo Diego): identidade da Perffec** — fundo preto `#141414`, verde `#3E7459` (texto `#7fb596`),
   branco, fonte Archivo (`Archivo.ttf`) e o logo `logo-perffec.png` (de `posts-perffec`). Em cada cartão: "META" com o valor ao lado
   e, embaixo, "FALTA" com o valor ao lado (meta batida: "BATEU 🏆 +R$ X"); o círculo enche com as vendas e no centro vai o VENDIDO em R$.

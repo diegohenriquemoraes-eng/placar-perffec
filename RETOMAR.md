@@ -34,8 +34,7 @@ contra a própria meta. Pedido pelo Diego em 16/11/2026. Só vai o total por pes
 `python atualizar.py` → puxa o mês no WeSales, grava `dados.json` e publica na Vercel (mesmo link).
 Só é preciso para publicar mudança de layout (`index.html`); os números a página já puxa do GitHub.
 Metas e regra de quem vendeu vêm de `Perffec/Claude/WeSales/gerar_meta_consultores.py` (`METAS_VIGENCIA`); mudar lá.
-Dez/2026: Paulo 240 mil (time 240 mil). Vinicius ainda sem meta: o cartão dele mostra só o vendido, que soma no time;
-quando houver meta, pôr em `METAS_VIGENCIA` e tirar de `SEM_META`.
+Dez/2026 (Diego, 28/12): Paulo e Vinicius com 150 mil cada (time 300 mil). Vendedor sem meta entra em `SEM_META`: o cartão mostra só o vendido.
 
 ## Decisões
 - **Diego fora do placar SEMPRE** (16/11/2026, reconfirmado em 02/12/2026): só os vendedores, hoje Paulo e Vinicius (entrou em 28/12/2026; Ana saiu em 15/12);

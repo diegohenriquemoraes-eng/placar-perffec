@@ -16,7 +16,7 @@
     --page: #141414; --card: #1c1c1c; --borda: #2c2c2c;
     --txt: #ffffff; --txt2: #c9c9c9; --muted: #8a8a8a;
     --verde: #3E7459; --verde-l: #7fb596; --falta: #2f2f2f;
-    --s-paulo: #4c8dff; --s-thaynara: #f07a3e; --s-ana: #2fc59a;
+    --s-paulo: #4c8dff; --s-thaynara: #f07a3e; --s-ana: #2fc59a; --s-vinicius: #f2b84b;
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { height: 100%; }
@@ -71,7 +71,7 @@
 <div class="linha" id="linha"></div>
 <p class="rodape" id="rodape"></p>
 <script>
-const COR = { Paulo: 'var(--s-paulo)', Thaynara: 'var(--s-thaynara)', Ana: 'var(--s-ana)' };
+const COR = { Paulo: 'var(--s-paulo)', Thaynara: 'var(--s-thaynara)', Ana: 'var(--s-ana)', Vinicius: 'var(--s-vinicius)' };
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const k = (v) => !v ? 'R$ 0' : 'R$ ' + (v / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil';
 const NS = 'http://www.w3.org/2000/svg';
@@ -100,14 +100,14 @@ fetch(FONTE, { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   const [, m] = d.mes.split('-').map(Number);
   const pessoas = d.pessoas.filter((p) => COR[p.nome]);
   document.getElementById('titulo').textContent = `${MESES[m - 1][0].toUpperCase() + MESES[m - 1].slice(1)} está em jogo 🔥`;
-  const meta = pessoas.reduce((a, p) => a + p.meta, 0);
+  const meta = pessoas.reduce((a, p) => a + (p.meta || 0), 0);
   const tot = pessoas.reduce((a, p) => a + p.vendido, 0);
-  const nums = (v, mt) => `<div class="nums"><div class="l">META</div><div class="v meta">${k(mt)}</div>` +
+  const nums = (v, mt) => !mt ? '' : `<div class="nums"><div class="l">META</div><div class="v meta">${k(mt)}</div>` +
     (v >= mt ? `<div class="l">BATEU</div><div class="v bateu">🏆 +${k(v - mt)}</div>`
              : `<div class="l">FALTA</div><div class="v falta">${k(mt - v)}</div>`) + '</div>';
   const rosca = (id, v) => `<div class="rosca"><svg id="${id}" viewBox="0 0 200 200"></svg>
       <div class="c"><div class="l">VENDIDO</div><div class="v">${k(v)}</div></div></div>`;
-  const ord = [...pessoas].sort((x, y) => y.vendido / y.meta - x.vendido / x.meta);
+  const ord = [...pessoas].sort((x, y) => (y.meta ? y.vendido / y.meta : -1) - (x.meta ? x.vendido / x.meta : -1));
   const linha = document.getElementById('linha');
   linha.style.gridTemplateColumns = `1.25fr repeat(${pessoas.length}, 1fr)`;
   linha.innerHTML =
@@ -121,7 +121,7 @@ fetch(FONTE, { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   for (const p of pessoas) { const f = Math.min(p.vendido / meta, 1 - a); fatia(st, a, a + f, COR[p.nome], 80, 28); a += f; }
   fatia(st, a, 1, 'var(--falta)', 80, 28);
   for (const p of pessoas) {
-    const s = document.getElementById('r-' + p.nome), f = Math.min(p.vendido / p.meta, 1);
+    const s = document.getElementById('r-' + p.nome), f = p.meta ? Math.min(p.vendido / p.meta, 1) : (p.vendido ? 1 : 0);
     fatia(s, 0, f, COR[p.nome], 80, 28); fatia(s, f, 1, 'var(--falta)', 80, 28);
   }
   document.getElementById('rodape').textContent = `Vendas ganhas no WeSales até ${String(d.dia).padStart(2, '0')}/${String(m).padStart(2, '0')} · atualizado ${d.atualizado}`;

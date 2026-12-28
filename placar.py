@@ -13,7 +13,7 @@ import gerar_meta_consultores as g  # noqa: E402
 
 # So os vendedores: o Diego fica fora do placar sempre (pedido dele, 16/11/2026 e 02/12/2026),
 # e a meta do placar e a soma das metas dos vendedores. Vendedor novo = entrar aqui e no COR do index.html.
-ORDEM = ["Paulo Fernando"]  # Thaynara saiu em 19/11/2026; Ana em 15/12/2026
+ORDEM = ["Paulo Fernando", "Vinicius Corsi"]  # Thaynara saiu em 19/11/2026; Ana em 15/12/2026; Vinicius entrou em 28/12/2026, ainda sem meta (None)
 
 
 def montar(mes, hoje, agora):
@@ -24,7 +24,7 @@ def montar(mes, hoje, agora):
     metas = g.metas_do_mes(mes)
     return {
         "mes": mes, "dia": dia, "atualizado": agora.strftime("%d/%m %H:%M"),
-        "pessoas": [{"nome": n.split()[0], "meta": metas[n],
+        "pessoas": [{"nome": n.split()[0], "meta": metas.get(n),
                      "vendido": round(sum(v for _, v in vendas.get(n, [])), 2),
                      "vendas": len(vendas.get(n, []))} for n in ORDEM],
     }

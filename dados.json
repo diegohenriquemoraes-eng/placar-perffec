@@ -1,13 +1,13 @@
 {
- "mes": "2026-12",
- "dia": 31,
- "atualizado": "31/12 19:52",
+ "mes": "2027-01",
+ "dia": 1,
+ "atualizado": "01/01 00:32",
  "pessoas": [
   {
    "nome": "Paulo",
    "meta": 150000,
-   "vendido": 57264.73,
-   "vendas": 3
+   "vendido": 0,
+   "vendas": 0
   },
   {
    "nome": "Vinicius",
